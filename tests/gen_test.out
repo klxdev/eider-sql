@@ -10,8 +10,8 @@ refused: the annotation has no statement
 refused: the kind of a query is :one, :opt, :many or :exec
 refused: a query uses named (:name) or positional ($n) parameters, not both
 refused: the query name is used twice
-orders.sql: 2629 bytes, matches the golden file: true, hash c9763ab4cba65dd0
-users.sql: 4162 bytes, matches the golden file: true, hash 2cd93415601210a4
+orders.sql: 2636 bytes, matches the golden file: true, hash c9763ab4cba65dd0
+users.sql: 4169 bytes, matches the golden file: true, hash 2cd93415601210a4
 gen error: the query Dup returns two columns named "id"; give one an alias
 gen error: the result column "?column?" of Odd is not a valid field name; give it an alias (AS name)
 gen error: unsupported: the result column "age" of Iv has the type interval, which postgres.typed cannot decode or send; cast it to text in the query
