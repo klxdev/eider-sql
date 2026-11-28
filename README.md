@@ -32,7 +32,7 @@ What is in it (docs/design.md says what the language allows today and what is le
 Limits: PostgreSQL only; the subset in docs/checker.md (no CTEs, subqueries, set operations or window functions yet: they are `unsupported`, so write those queries with `postgres.typed` by hand); `gen` refuses column types `postgres.typed` cannot decode (interval, inet, time, ...: cast to text); the checker trusts literals (`'x'` into an integer column is not rejected); nullability of expressions is inferred conservatively. Compile-time embedding exists but item generation does not, so typed functions come from `gen`, not from `embed` alone.
 ## Using it
 
-`eider.toml` needs eider-postgres (`[deps.postgres]`, `git = "https://github.com/klxdev/eider-postgres.git"`; it brings eider-tls, and crypto, which is the toolchain's own package from Eider 0.7.6 on) and, for the program, eider-command. The generated modules need `postgres`, `postgres.client`, `postgres.typed` and `std.serial`.
+`eider.toml` needs eider-postgres (`[deps.postgres]`, `git = "https://github.com/klxdev/eider-postgres.git"`; it brings eider-tls, and crypto, which is the toolchain's own package from Eider 0.7.6 on) and, for the program, eider-command. The generated modules need `postgres`, `postgres.client`, `postgres.typed` and `std.serialization`.
 
 ## Development
 

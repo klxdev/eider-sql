@@ -15,8 +15,8 @@ SELECT id, email FROM users WHERE id = :id;     :many Result[List[Row], Error]  
 
 Parameters are `$1`... or `:name` (numbered by first appearance); a query uses one form. A `RETURNING` statement is
 `:one`, `:opt` or `:many`; a statement without rows is `:exec`. Column names must be valid field names (alias
-`id + 1 AS next_id`); two columns with one name need an alias; keyword names get `@[serial(name = ...)]`.
-Types: bool, int2/4/8, float4/8 (as f64), numeric, uuid, json, jsonb and text as String, bytea as `serial.Bytes`
+`id + 1 AS next_id`); two columns with one name need an alias; keyword names get `@[serialization(name = ...)]`.
+Types: bool, int2/4/8, float4/8 (as f64), numeric, uuid, json, jsonb and text as String, bytea as `serialization.Bytes`
 (`List[u8]` as a parameter), date, timestamp, timestamptz as `time.DateTime`, enums as String, arrays as `List`. Others
 (interval, time, inet, money, ...) are refused with a hint to cast to text.
 

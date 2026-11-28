@@ -12,7 +12,7 @@
 //! (5000 by default) so a list of any length stays a few round trips. Rows come back in the order the chunks
 //! return them; sort in the query (`ORDER BY`) when the order matters.
 
-import std.serial
+import std.serialization
 import std.strings
 import std.time
 import postgres
@@ -42,7 +42,7 @@ pub const DEFAULT_CHUNK: usize = 5000
 
 /// Runs `sql` (with the key array as `$1`) once per chunk of `chunk_size` keys and returns every row as a `T`.
 /// No keys: no query.
-pub fn load_many_chunked[T: serial.Deserialize, A: strings.Text](inout c: client.Conn, sql: A, keys: List[postgres.Value], chunk_size: usize, dl: time.Deadline) -> Result[List[T], postgres.Error] uses net, io, clock {
+pub fn load_many_chunked[T: serialization.Deserialize, A: strings.Text](inout c: client.Conn, sql: A, keys: List[postgres.Value], chunk_size: usize, dl: time.Deadline) -> Result[List[T], postgres.Error] uses net, io, clock {
     let text = sql.text()
     if !strings.contains(text.copy(), "$1") {
         return Err(postgres.fail(postgres.Usage, "load_many: the SQL must take the key array as $1"))
@@ -61,7 +61,7 @@ pub fn load_many_chunked[T: serial.Deserialize, A: strings.Text](inout c: client
     Ok(out)
 }
 
-pub fn load_many[T: serial.Deserialize, A: strings.Text](inout c: client.Conn, sql: A, keys: List[postgres.Value], dl: time.Deadline) -> Result[List[T], postgres.Error] uses net, io, clock {
+pub fn load_many[T: serialization.Deserialize, A: strings.Text](inout c: client.Conn, sql: A, keys: List[postgres.Value], dl: time.Deadline) -> Result[List[T], postgres.Error] uses net, io, clock {
     load_many_chunked[T, A](inout c, sql, keys, DEFAULT_CHUNK, dl)
 }
 
@@ -81,7 +81,7 @@ pub fn group_by[T: Copy, K: Hash + Eq + Copy](rows: List[T], key: fn(T) -> K) ->
 }
 
 /// `load_many` and `group_by`: one query per chunk of keys and the rows by key.
-pub fn load_many_by[T: serial.Deserialize + Copy, K: Hash + Eq + Copy, A: strings.Text](inout c: client.Conn, sql: A, keys: List[postgres.Value], key: fn(T) -> K, dl: time.Deadline) -> Result[Map[K, List[T]], postgres.Error] uses net, io, clock {
+pub fn load_many_by[T: serialization.Deserialize + Copy, K: Hash + Eq + Copy, A: strings.Text](inout c: client.Conn, sql: A, keys: List[postgres.Value], key: fn(T) -> K, dl: time.Deadline) -> Result[Map[K, List[T]], postgres.Error] uses net, io, clock {
     let rows = load_many[T, A](inout c, sql, keys, dl)?
     Ok(group_by(rows, key))
 }

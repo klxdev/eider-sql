@@ -109,7 +109,7 @@ fn eider_type(ty: String, array: bool, schema_enums: schema.Schema, for_param: b
     } else if ty == s("numeric") || ty == s("text") || ty == s("uuid") || ty == s("json") || ty == s("jsonb") {
         base = s("String")
     } else if ty == s("bytea") {
-        base = if for_param { s("List[u8]") } else { s("serial.Bytes") }
+        base = if for_param { s("List[u8]") } else { s("serialization.Bytes") }
     } else if ty == s("date") || ty == s("timestamp") || ty == s("timestamptz") {
         base = s("time.DateTime")
     } else if schema.find_enum(schema_enums, ty.copy()).is_some() {
@@ -245,7 +245,7 @@ pub fn generate(label: String, hash: String, sch: schema.Schema, queries: List[q
     out.append(label.copy())
     out.push_str(". DO NOT EDIT.\n// inputs: ")
     out.append(hash)
-    out.push_str("\n\nimport std.serial\nimport std.time\nimport postgres\nimport postgres.client\nimport postgres.typed\n")
+    out.push_str("\n\nimport std.serialization\nimport std.time\nimport postgres\nimport postgres.client\nimport postgres.typed\n")
     let mut i: usize = 0
     while i < queries.len() {
         let one = one_query(sch.copy(), queries[i].copy(), infos[i].copy())?
@@ -316,7 +316,7 @@ fn one_query(sch: schema.Schema, q: queryfile.Query, info: check.Info) -> Result
             let t = eider_type(c.ty.copy(), c.array, sch.copy(), false, what, q.pos)?
             out.push_str("    ")
             if keyword(c.name.copy()) {
-                out.push_str("@[serial(name = ")
+                out.push_str("@[serialization(name = ")
                 out.append(literal(c.name.copy()))
                 out.push_str(")] ")
             }

@@ -19,7 +19,7 @@
 //! remembered and returned by `build()` (nothing is half-built). `UPDATE` and `DELETE` without a condition are
 //! refused unless `all_rows()` says so.
 
-import std.serial
+import std.serialization
 import std.strings
 import std.time
 import postgres
@@ -431,7 +431,7 @@ fn finish(b: Builder) -> Result[Built, sql.Error] {
 }
 
 /// Runs a built SELECT (or a statement with RETURNING) and reads the rows as `T`s.
-pub fn query[T: serial.Deserialize](inout c: client.Conn, b: Built, dl: time.Deadline) -> Result[List[T], postgres.Error] uses net, io, clock {
+pub fn query[T: serialization.Deserialize](inout c: client.Conn, b: Built, dl: time.Deadline) -> Result[List[T], postgres.Error] uses net, io, clock {
     typed.query[T](inout c, b.sql.copy(), b.params.copy(), dl)
 }
 

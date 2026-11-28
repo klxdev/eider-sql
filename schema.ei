@@ -2,7 +2,7 @@
 //! the PostgreSQL types it knows.
 //!
 //! A type is its canonical lowercase name (`int4`, `text`, `timestamptz`, ...) plus whether it is an
-//! array. `varchar`, `char` and `citext` are `text`; `int` is `int4`; `serial` is `int4` with a default.
+//! array. `varchar`, `char` and `citext` are `text`; `int` is `int4`; `serialization` is `int4` with a default.
 
 import std.strings
 import sql

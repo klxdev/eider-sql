@@ -2,7 +2,7 @@
 // compiled with the package and run after the real migrations; the transaction helpers, load_many and the builder
 // run on the same tables.
 
-import std.serial
+import std.serialization
 import std.time
 import postgres
 import postgres.client
