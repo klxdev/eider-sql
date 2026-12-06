@@ -23,7 +23,7 @@
 #
 # Prints `ok   <test>`, `skip <test>: why` or `FAIL <test>` with a diff, then `ALL OK`; exits 1 on a failure, 2 when
 # there is no usable toolchain (scripts/env.sh).
-NOSERVER="tests/lex_test.ei tests/ddl_test.ei tests/check_test.ei tests/build_test.ei tests/gen_test.ei tests/hostile_test.ei tests/comptime_test.ei"
+NOSERVER="tests/lex_test.ei tests/ddl_test.ei tests/check_test.ei tests/build_test.ei tests/gen_test.ei tests/hostile_test.ei tests/comptime_test.ei tests/comptime_module_test.ei"
 SERVER="tests/pg_corpus_test.ei tests/pg_gen_test.ei tests/pg_migrate_test.ei"
 TSAN_SERVER="tests/pg_migrate_test.ei"
 here=$(cd "$(dirname "$0")/.." && pwd -P)

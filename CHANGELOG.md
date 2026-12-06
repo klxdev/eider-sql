@@ -3,6 +3,10 @@
 eider-sql's versions (semver). Before 1.0 the MAJOR.MINOR is the Eider toolchain's it goes
 with (`eider` in eider.toml), the PATCH its own.
 
+## Unreleased (0.9.0)
+
+- **The typed query module at compile time (eider-lang#227).** `import users = comptime sqlc.typed_module(List[embed("migrations/001_users.sql")], List[embed("queries/users.sql")])` gives the records, constants and functions that `eider-sql gen` writes, without a generated file: the checker and the generator run in the compiler (Eider 0.9 generated modules). The importing file imports what the generated code names (`std.serialization`, `std.time`, `postgres`, `postgres.client`, `postgres.typed`). A query that does not fit the schema fails the build at the import. `eider-sql gen` is unchanged.
+
 ## 0.8.1
 
 For Eider 0.8.1: `std/serial` is now `std/serialization` and the attribute `@[serial(...)]` is `@[serialization(...)]` (#207; the old names are removed, no alias). Sources that name the module or the attribute are migrated; nothing else changes.

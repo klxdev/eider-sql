@@ -15,9 +15,11 @@
 //! database. Needs: every migration named in the list (there is no `embed` of a directory), and the parsed schema
 //! is recomputed by each constant that uses it (a `comptime` constant cannot be a record).
 
+import std.strings
 import sql
 import sql.check
 import sql.ddl
+import sql.gen
 import sql.queryfile
 import sql.schema
 
@@ -125,4 +127,50 @@ pub fn expect_signature(migrations: List[str], query_files: List[str], name: str
         }
     }
     panic("no such query")
+}
+
+/// The typed module for the queries, as source text, for `import name = comptime sqlc.typed_module(...)` (Eider 0.9,
+/// eider-lang docs/site/reference/comptime.md "Generated modules"): what `eider-sql gen` writes to a file, made
+/// while the program is compiled instead. One `<NAME>_SQL` constant, row record and function per query. The file
+/// that imports it must import what the generated code names, since a generated module has no imports of its own:
+///
+/// ```
+/// import std.serialization
+/// import std.time
+/// import postgres
+/// import postgres.client
+/// import postgres.typed
+/// import sql.compiletime as sqlc
+/// import users = comptime sqlc.typed_module(List[embed("migrations/001_users.sql")], List[embed("queries/users.sql")])
+/// ```
+///
+/// Traps (an error of the import, E0807) with every problem when a query does not fit the schema or cannot be
+/// generated.
+pub fn typed_module(migrations: List[str], query_files: List[str]) -> String {
+    let checked = check_all(migrations, query_files)
+    let sch = schema_of(migrations).unwrap()
+    let mut out = s("")
+    let mut fi: usize = 0
+    for f in query_files {
+        let name = label("queries #", fi)
+        fi += 1
+        let qs = queryfile.parse_file(String.from(f)).unwrap()
+        let mut infos: List[check.Info] = List.new()
+        for q in qs { infos.push(queryfile.check_query(sch.copy(), q.copy()).unwrap()) }
+        match gen.generate(name.copy(), s("comptime"), sch.copy(), qs, infos) {
+            Ok(text) => {
+                // without the import lines: the importing file has them
+                for line in strings.split(text, "\n") {
+                    if strings.starts_with(line, "import ") { continue }
+                    out.append(line)
+                    out.push_str("\n")
+                }
+            }
+            Err(e) => {
+                let why = sql.format_error(name, String.from(f), e)
+                panic("eider-sql: {why}")
+            }
+        }
+    }
+    out
 }

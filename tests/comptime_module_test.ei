@@ -1,0 +1,26 @@
+// The typed query module made while the program is compiled (Eider 0.9 generated modules): the same code
+// `eider-sql gen` writes, imported as `users` without a generated file. No database: the test names the
+// generated constants, a row type and a function to show they exist and are typed.
+
+import std.serialization
+import std.time
+import postgres
+import postgres.client
+import postgres.typed
+import sql.compiletime as sqlc
+import users = comptime sqlc.typed_module(
+    List[embed("data/migrations/001_users.sql"), embed("data/migrations/002_orders.sql")],
+    List[embed("data/queries/users.sql")])
+
+fn label(r: users.FindByEmailRow) -> String {
+    let mut out = r.email.copy()
+    out.push_str(" #")
+    out.append(String.from_int(r.id))
+    out
+}
+
+fn main() uses io {
+    print(users.GET_USER_SQL)
+    print(label(users.FindByEmailRow(7, String.from("a@example.com"), None)))
+    print("typed function: ok")
+}
