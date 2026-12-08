@@ -1,7 +1,7 @@
 [package]
 name = "sql"
-version = "0.9.0"
-eider = "0.9"
+version = "0.10.0"
+eider = "0.10"
 main = "bin/main.ei"
 description = "Checked SQL for Eider: a migration runner, a DDL and query checker with no database, a generator of typed query modules (eider-sql gen), a batch loader and a typed builder for dynamic SQL, on eider-postgres (docs/design.md)"
 
@@ -9,11 +9,11 @@ description = "Checked SQL for Eider: a migration runner, a DDL and query checke
 # toolchain's crypto package are the git and toolchain ones: its changelog).
 [deps.postgres]
 git = "https://github.com/klxdev/eider-postgres.git"
-version = "0.9.0"
+version = "0.10.0"
 uses = ["net", "io", "clock", "fs"]
 
 # The command line of the eider-sql program (main.ei).
 [deps.command]
 git = "https://github.com/klxdev/eider-command.git"
-version = "0.9.0"
+version = "0.10.0"
 uses = ["io"]
